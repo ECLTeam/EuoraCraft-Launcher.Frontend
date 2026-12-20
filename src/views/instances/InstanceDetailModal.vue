@@ -55,6 +55,7 @@
                 @action="handleAction"
                 @delete="handleDelete"
               />
+              <InstancePluginActions :version="visible ? version : null" />
             </div>
 
             <div v-else-if="activeTab === 'profile'" :key="detailPageKey" class="vdm-page profile-page">
@@ -173,6 +174,7 @@ import InstanceDetailOverviewTab from '@/components/instances/InstanceDetailOver
 import InstanceDetailProfileTab from '@/components/instances/InstanceDetailProfileTab.vue'
 import InstanceDetailSettingsTab from '@/components/instances/InstanceDetailSettingsTab.vue'
 import InstanceIcon from '@/components/instances/InstanceIcon.vue'
+import InstancePluginActions from '@/components/instances/InstancePluginActions.vue'
 import InstanceResourcesTab from '@/components/instances/InstanceResourcesTab.vue'
 import InstanceScreenshotsTab from '@/components/instances/InstanceScreenshotsTab.vue'
 import InstanceServersTab from '@/components/instances/InstanceServersTab.vue'

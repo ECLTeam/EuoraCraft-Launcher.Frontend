@@ -41,6 +41,7 @@ declare module 'vue' {
     InstanceInstallModal: typeof import('./src/components/instances/InstanceInstallModal.vue')['default']
     InstanceListToolbar: typeof import('./src/components/instances/InstanceListToolbar.vue')['default']
     InstancePathSidebar: typeof import('./src/components/instances/InstancePathSidebar.vue')['default']
+    InstancePluginActions: typeof import('./src/components/instances/InstancePluginActions.vue')['default']
     InstanceResourcesTab: typeof import('./src/components/instances/InstanceResourcesTab.vue')['default']
     InstanceScreenshotsTab: typeof import('./src/components/instances/InstanceScreenshotsTab.vue')['default']
     InstanceServersTab: typeof import('./src/components/instances/InstanceServersTab.vue')['default']

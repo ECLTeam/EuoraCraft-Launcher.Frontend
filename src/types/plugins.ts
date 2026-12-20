@@ -255,6 +255,12 @@ export interface PluginPanelTask {
   detail?: string
 }
 
+export interface PluginInstanceAction {
+  plugin_name: string
+  action_ref: string
+  label: string
+}
+
 export interface PluginPanelData {
   lists: Record<string, Array<Record<string, string>>>
   tasks: Record<string, PluginPanelTask>

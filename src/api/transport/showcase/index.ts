@@ -62,6 +62,7 @@ export function createShowcaseTransport(): BackendTransport {
   const config = loadShowcaseConfig(showcaseConfig)
   const accounts = structuredClone(showcaseAccounts)
   const plugins = structuredClone(showcasePlugins)
+  let instanceActionRef = 'a'.repeat(32)
   const pluginSettings = new Map<string, { revision: number; values: Record<string, unknown> }>()
   const wardrobe: WardrobeItem[] = []
   const littleSkinAuthorized = new Set<string>()
@@ -200,6 +201,9 @@ export function createShowcaseTransport(): BackendTransport {
     const plugin = plugins.find((item) => item.name === name)
     if (!plugin) return
     plugin.status = status
+    if (name === 'showcase-dashboard' && status === 'enabled') {
+      instanceActionRef = crypto.randomUUID().replaceAll('-', '')
+    }
     emit('plugin:status_changed', { name, action: status, result: 'success' })
   }
 
@@ -757,6 +761,26 @@ export function createShowcaseTransport(): BackendTransport {
         return success([])
       case 'plugin_get_slots':
         return success({})
+      case 'plugin_instance_actions_get':
+        return success({
+          actions: plugins.some((plugin) => plugin.name === 'showcase-dashboard' && plugin.status === 'enabled')
+            ? [{ plugin_name: 'showcase-dashboard', action_ref: instanceActionRef, label: '检查实例' }]
+            : [],
+        })
+      case 'plugin_instance_action_run': {
+        const version = showcaseScannedVersions.find(
+          (item) => item.path === payload.game_path && item.versionId === payload.version_id
+        )
+        if (
+          !version ||
+          payload.plugin_name !== 'showcase-dashboard' ||
+          payload.action_ref !== instanceActionRef ||
+          !plugins.some((plugin) => plugin.name === payload.plugin_name && plugin.status === 'enabled')
+        ) {
+          return failure('实例操作已失效', 'PLUGIN_RESOURCE_NOT_FOUND')
+        }
+        return success({ message: `Java ${version.requiredJava ?? '未知'} · ${version.primaryLoader}` })
+      }
       case 'plugin_call_command':
         return success({ command: payload.command, mode: 'showcase' })
       case 'plugin_development_get':

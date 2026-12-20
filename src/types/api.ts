@@ -81,6 +81,7 @@ import type {
   PluginRuntimeInfo,
   PluginDirectoryPreflight,
   PluginPackagePreflight,
+  PluginInstanceAction,
   PluginPanelData,
   PluginPanelDefinition,
   PluginRoute,
@@ -638,6 +639,8 @@ export interface CommandPayloadMap {
   plugin_technology_entries_get: Record<string, never>
   plugin_panel_data: { plugin_name: string; key: string }
   plugin_panel_action: { plugin_name: string; command: string; args: Record<string, unknown> }
+  plugin_instance_actions_get: Record<string, never>
+  plugin_instance_action_run: { plugin_name: string; action_ref: string; game_path: string; version_id: string }
   plugin_notify_sidebar_state: { collapsed: boolean }
 
   // Mod 管理（主框架）
@@ -942,6 +945,8 @@ export const COMMAND_NAMES = {
   plugin_technology_entries_get: 'plugin_technology_entries_get',
   plugin_panel_data: 'plugin_panel_data',
   plugin_panel_action: 'plugin_panel_action',
+  plugin_instance_actions_get: 'plugin_instance_actions_get',
+  plugin_instance_action_run: 'plugin_instance_action_run',
   plugin_notify_sidebar_state: 'plugin_notify_sidebar_state',
   get_mods: 'get_mods',
   toggle_mod: 'toggle_mod',
@@ -1240,6 +1245,8 @@ export interface CommandResponseMap {
   plugin_technology_entries_get: { entries: PluginTechnologyEntryGroup[] }
   plugin_panel_data: PluginPanelData
   plugin_panel_action: Record<string, unknown>
+  plugin_instance_actions_get: { actions: PluginInstanceAction[] }
+  plugin_instance_action_run: { message: string }
   plugin_notify_sidebar_state: void
 
   get_mods: ModItem[]
